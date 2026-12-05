@@ -20,13 +20,30 @@ Future<LoginResult> login({
   required String password,
 }) async {
   final base = normalizeServer(server);
-  final response = await http
-      .post(
-        Uri.parse('$base/api/auth/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'email': email.trim(), 'password': password}),
-      )
-      .timeout(const Duration(seconds: 20));
+  late final http.Response response;
+  try {
+    response = await http
+        .post(
+          Uri.parse('$base/api/auth/login'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'email': email.trim(), 'password': password}),
+        )
+        .timeout(const Duration(seconds: 20));
+  } on Exception catch (error) {
+    final text = error.toString();
+    if (text.contains('TimeoutException') || text.contains('timed out')) {
+      throw Exception(
+        'No llegó respuesta de $base. Revisa que el celular esté en la misma red, '
+        'que la API esté encendida y que el firewall de Windows permita el puerto 4000.',
+      );
+    }
+    if (text.contains('SocketException') || text.contains('Failed host lookup') || text.contains('Connection refused')) {
+      throw Exception(
+        'No se pudo conectar a $base. Comprueba la IP del servidor y la Wi‑Fi.',
+      );
+    }
+    rethrow;
+  }
 
   Map<String, dynamic> body = {};
   try {

@@ -80,6 +80,18 @@ if (hasWeb) {
       '<p>La consola aún no está compilada. Ejecuta <code>npm run build</code> y vuelve a abrir esta dirección, o usa <a href="http://localhost:5173">http://localhost:5173</a>.</p>'
     );
   });
+} else {
+  app.get('/', (_req, res) => {
+    res.type('html').send(
+      '<!doctype html><meta charset="utf-8"><title>Vigía API</title>' +
+        '<body style="font-family:system-ui;padding:2rem;line-height:1.5">' +
+        '<h1>Vigía API</h1>' +
+        '<p>Este proyecto es solo la API. La app del celular usa este host por HTTPS.</p>' +
+        '<p>Comprobación: <a href="/api/health">/api/health</a></p>' +
+        '<p>Login: <code>POST /api/auth/login</code></p>' +
+        '</body>'
+    );
+  });
 }
 
 app.use((error, _req, res, _next) => {

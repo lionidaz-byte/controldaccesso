@@ -16,7 +16,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  late final server = TextEditingController(text: widget.session.server.isEmpty ? demoServer : widget.session.server);
+  // Siempre muestra el servidor actual de demo al entrar (evita IPs LAN viejas guardadas).
+  late final server = TextEditingController(text: demoServer);
   final email = TextEditingController(text: demoEmail);
   final password = TextEditingController(text: demoPassword);
   final deviceName = TextEditingController();

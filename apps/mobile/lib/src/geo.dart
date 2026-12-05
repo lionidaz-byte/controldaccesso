@@ -1,6 +1,6 @@
 import 'dart:math';
 
-const defaultServer = 'http://10.20.231.125:4000';
+const defaultServer = 'https://vigia-api.vercel.app';
 
 String normalizeServer(String value) {
   final trimmed = value.trim();
