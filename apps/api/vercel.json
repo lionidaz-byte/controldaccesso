@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "fluid": true,
+  "installCommand": "npm install --prefix ../..",
+  "regions": ["iad1"],
+  "functions": {
+    "src/index.js": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  }
+}

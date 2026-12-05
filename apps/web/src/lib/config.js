@@ -1,0 +1,1 @@
+export const apiBase = String(import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
